@@ -23,7 +23,7 @@ body{
 /* Sidebar */
 
 .sidebar{
-    width:270px;
+    width:250px;
     background:#346D97;
     display:flex;
     flex-direction:column;
