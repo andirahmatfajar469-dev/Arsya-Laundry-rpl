@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Pesanan</title>
+    <link rel="stylesheet" href="css/pesanan.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="icon/arsya.png" alt="Arsya Laundry">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li class=""><a href="layanan.html">LAYANAN</a></li>
+                <li class="active"><a href="pesanan.html">PESANAN</a></li>
+                <li><a href="pengaturan.html">PENGATURAN</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- Konten -->
+    <div class="container">
+        <h2>Detail Pesanan</h2>
+
+        <div class="card">
+            <p><b>Nama Pelanggan :</b> <span id="nama">-</span></p>
+            <p><b>Tanggal Masuk :</b> <span id="tanggal">-</span></p>
+            <p><b>Total Harga :</b> <span id="harga">-</span></p>
+            <p><b>Estimasi Selesai :</b> <span id="estimasi">-</span></p>
+            <p><b>Detail Laundry :</b> <span id="detail">-</span></p>
+            <p><b>Berat Laundry :</b> <span id="berat">-</span></p>
+            <p><b>Metode Pembayaran :</b> <span id="metode">-</span></p>
+        </div>
+
+        <p><b>Status Pesanan :</b> <span id="status">Menunggu</span></p>
+
+        <!-- <button onclick="konfirmasiPesanan()">Konfirmasi Pesanan</button> -->
+        <button onclick="bukaPopup()">Konfirmasi Pesanan</button>
+        <button onclick="lacakPesanan()">Lacak Pesanan</button>
+
+        <!-- POPUP METODE PEMBAYARAN -->
+        <div id="popupBayar" class="popup">
+            <div class="popup-content">
+                <h2>PILIH METODE PEMBAYARAN</h2>
+
+                <div class="opsi">
+                    <div class="item" onclick="pilihMetode('QRIS')">
+                        <img src="icon/qris.png">
+                        <p>QRIS</p>
+                    </div>
+
+                    <div class="item" onclick="pilihMetode('Debit')">
+                        <img src="icon/debit.png">
+                        <p>DEBIT</p>
+                    </div>
+
+                    <div class="item" onclick="pilihMetode('Tunai')">
+                        <img src="icon/tunai.png">
+                        <p>TUNAI</p>
+                    </div>
+                </div>
+
+                <button onclick="tutupPopup()">Tutup</button>
+            </div>
+        </div>
+
+        <!-- <p><b>Status Pesanan :</b> <span id="status">Menunggu Konfirmasi</span></p> -->
+
+    </div>
+
+    <div id="halamanStatus" style="display:none;">
+        <h2>Status Pesanan</h2>
+
+        <div class="timeline">
+            <div class="step"><div class="circle" id="s1"></div> Pesanan Diterima</div>
+            <div class="step"><div class="circle" id="s2"></div> Sedang Dicuci</div>
+            <div class="step"><div class="circle" id="s3"></div> Sedang Dikeringkan</div>
+            <div class="step"><div class="circle" id="s4"></div> Sedang Disetrika</div>
+            <div class="step"><div class="circle" id="s5"></div> Selesai</div>
+        </div>
+
+        <button onclick="kembali()">Kembali</button>
+    </div>
+
+    <script>
+                let pesanan = {
+            nama: "Fiat",
+            tanggal: "17 Desember 2025",
+            harga: "Rp 25.000",
+            estimasi: "19 Desember 2025",
+            detail: "Cuci + Setrika",
+            berat: "3 Kg",
+            metode: "Cash",
+            status: "Menunggu"
+        };
+
+        // tampilkan data
+        document.getElementById("nama").innerText = pesanan.nama;
+        document.getElementById("tanggal").innerText = pesanan.tanggal;
+        document.getElementById("harga").innerText = pesanan.harga;
+        document.getElementById("estimasi").innerText = pesanan.estimasi;
+        document.getElementById("detail").innerText = pesanan.detail;
+        document.getElementById("berat").innerText = pesanan.berat;
+        document.getElementById("metode").innerText = pesanan.metode;
+        document.getElementById("status").innerText = pesanan.status;
+
+
+        // KONFIRMASI
+        function konfirmasiPesanan() {
+            let yakin = confirm("Konfirmasi pesanan?");
+            
+            if (yakin) {
+                pesanan.status = "Diproses";
+                document.getElementById("status").innerText = pesanan.status;
+                document.getElementById("status").style.color = "orange";
+
+                alert("Pesanan diproses 🚀");
+            }
+        }
+
+
+            // LACAK PESANAN
+        function lacakPesanan() {
+
+        if (pesanan.status === "Menunggu") {
+            alert("Pesanan belum dikonfirmasi");
+            return;
+        }
+
+        // ambil elemen
+        let container = document.querySelector(".container");
+        let statusPage = document.getElementById("halamanStatus");
+
+        // pindah tampilan
+        container.style.display = "none";
+        statusPage.style.display = "block";
+
+        // update timeline
+        updateTimeline();
+        }
+
+        function updateTimeline() {
+
+            document.querySelectorAll(".circle")
+                .forEach(c => c.classList.remove("active"));
+
+            switch(pesanan.status){
+
+                case "Diproses":
+                    document.getElementById("s1").classList.add("active");
+                    break;
+
+                case "Dicuci":
+                    document.getElementById("s1").classList.add("active");
+                    document.getElementById("s2").classList.add("active");
+                    break;
+
+                case "Dikeringkan":
+                    document.getElementById("s1").classList.add("active");
+                    document.getElementById("s2").classList.add("active");
+                    document.getElementById("s3").classList.add("active");
+                    break;
+
+                case "Disetrika":
+                    document.getElementById("s1").classList.add("active");
+                    document.getElementById("s2").classList.add("active");
+                    document.getElementById("s3").classList.add("active");
+                    document.getElementById("s4").classList.add("active");
+                    break;
+
+                case "Selesai":
+                    document.querySelectorAll(".circle")
+                        .forEach(c => c.classList.add("active"));
+                    break;
+            }
+        }
+
+        function kembali() {
+            document.getElementById("halamanStatus").style.display = "none";
+            document.querySelector(".container").style.display = "block";
+        }
+
+            // buka popup
+            function bukaPopup() {
+        document.getElementById("popupBayar").style.display = "flex";
+        }
+            // function bukaPopup() {
+            //     document.getElementById("popupBayar").style.display = "block";
+            // }
+
+            // tutup popup
+            function tutupPopup() {
+                document.getElementById("popupBayar").style.display = "none";
+            }
+
+            // pilih metode
+            function pilihMetode(metode) {
+                pesanan.metode = metode;
+                document.getElementById("metode").innerText = metode;
+
+                tutupPopup();
+
+                // lanjut konfirmasi
+                pesanan.status = "Diproses";
+                document.getElementById("status").innerText = pesanan.status;
+                document.getElementById("status").style.color = "orange";
+
+                alert("Pesanan dikonfirmasi dengan metode " + metode);
+            }
+    </script>
+</body>
+</html>

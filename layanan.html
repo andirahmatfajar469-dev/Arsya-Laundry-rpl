@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan - Arsya Laundry</title>
+    <link rel="stylesheet" href="css/layanan.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="icon/arsya.png" alt="Arsya Laundry">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li class="active"><a href="layanan.html">LAYANAN</a></li>
+                <li><a href="pesanan.html">PESANAN</a></li>
+                <li><a href="pengaturan.html">PENGATURAN</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- Judul -->
+    <section class="hero">
+        <h1>Layanan Kami</h1>
+        <p>Berbagai layanan untuk kebutuhan laundry anda</p>
+    </section>
+
+    <!-- Card Layanan -->
+    <section class="services">
+
+        <div class="card">
+            <img src="icon/reguler.png" alt="Cuci Reguler">
+
+            <h3>Cuci Reguler</h3>
+
+            <p>
+                Cuci bersih dengan standar kebersihan terbaik
+            </p>
+
+            <span>Mulai dari Rp 4.000/kg</span>
+        </div>
+
+        <div class="card">
+            <img src="icon/express.png" alt="Cuci Express">
+
+            <h3>Cuci Express</h3>
+
+            <p>
+                Pengeringan cepat 2-6 jam bersih dan siap pakai
+            </p>
+
+            <span>Mulai dari Rp 15.000/kg</span>
+        </div>
+
+    </section>
+    
+    <!-- =========================
+     PILIHAN MENU REGULER
+========================= -->
+<section class="menu-reguler">
+
+    <h2>Pilihan Menu Reguler</h2>
+
+    <div class="menu-box">
+
+        <div class="item">
+            <span>Cuci Lipat</span>
+            <span>Minimal 4 Kg Mulai dari Rp 3.000/kg</span>
+            <button>+</button>
+        </div>
+
+        <div class="item">
+            <span>Cuci Kering</span>
+            <span>Minimal 3 Kg Mulai dari Rp 4.000/kg</span>
+            <button>+</button>
+        </div>
+
+        <div class="item">
+            <span>Cuci Setrika</span>
+            <span>Minimal 3 Kg Mulai dari Rp 7.000/kg</span>
+            <button>+</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+PILIHAN MENU EXPRESS
+========================= -->
+<section class="menu-express">
+
+    <h2>Pilihan Menu Express</h2>
+
+    <div class="express-container">
+
+        <!-- Express 3 Jam -->
+        <div class="express-box">
+
+            <h3>Express 3 Jam Min 2 Kg</h3>
+
+            <div class="item">
+                <span>• Cuci Kering Rp 10.000</span>
+                <button>+</button>
+            </div>
+
+            <div class="item">
+                <span>• Cuci Lipat Rp 15.000</span>
+                <button>+</button>
+            </div>
+
+            <div class="item">
+                <span>• Cuci Setrika Rp 20.000</span>
+                <button>+</button>
+            </div>
+
+        </div>
+
+        <!-- Express 6 Jam -->
+        <div class="express-box">
+
+            <h3>Express 6 Jam Min 3 Kg</h3>
+
+            <div class="item">
+                <span>• Cuci Kering Rp 8.000</span>
+                <button>+</button>
+            </div>
+
+            <div class="item">
+                <span>• Cuci Lipat Rp 12.000</span>
+                <button>+</button>
+            </div>
+
+            <div class="item">
+                <span>• Cuci Setrika Rp 15.000</span>
+                <button>+</button>
+            </div>
+
+        </div>
+
+        <!-- Express 12 Jam -->
+        <div class="express-box">
+
+            <h3>Express 12 Jam Min 3 Kg</h3>
+
+            <div class="item">
+                <span>• Cuci Kering Rp 5.000</span>
+                <button>+</button>
+            </div>
+
+            <div class="item">
+                <span>• Cuci Lipat Rp 8.000</span>
+                <button>+</button>
+            </div>
+
+            <div class="item">
+                <span>• Cuci Setrika Rp 12.000</span>
+                <button>+</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll('.item').forEach(item => {
+
+        const btn = item.querySelector('button');
+        if (!btn) return;
+
+        // buat confirm box otomatis
+        const confirmBox = document.createElement('div');
+        confirmBox.className = 'confirm-box';
+        confirmBox.style.display = 'none';
+
+        confirmBox.innerHTML = `
+            <button class="yes">✔</button>
+            <button class="no">✖</button>
+        `;
+
+        item.appendChild(confirmBox);
+
+        const btnYes = confirmBox.querySelector('.yes');
+        const btnNo = confirmBox.querySelector('.no');
+
+        // klik +
+        btn.addEventListener('click', () => {
+
+            // reset semua dulu
+            document.querySelectorAll('.confirm-box').forEach(box => box.style.display = 'none');
+            document.querySelectorAll('.item button').forEach(b => b.style.display = 'inline-block');
+
+            btn.style.display = 'none';
+            confirmBox.style.display = 'inline-flex';
+        });
+
+        // klik YES
+        btnYes.addEventListener('click', () => {
+            alert("Pesanan ditambahkan!");
+            confirmBox.style.display = 'none';
+            btn.style.display = 'inline-block';
+        });
+
+        // klik NO
+        btnNo.addEventListener('click', () => {
+            confirmBox.style.display = 'none';
+            btn.style.display = 'inline-block';
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>
+
